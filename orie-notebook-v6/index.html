@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Orie — Pet ID Notebook</title>
+  <style>
+:root{--ink:#262622;--muted:#77766f;--paper:#fff;--hand:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--rule:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4 Q23 2 48 4 T97 3 T147 4 T197 3 T247 4 T297 3 T347 4 T398 3' fill='none' stroke='%2341413c' stroke-width='.8' stroke-linecap='round' opacity='.68'/%3E%3C/svg%3E");}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);line-height:1.5}a{color:inherit}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid #586d56;outline-offset:4px} [hidden]{display:none!important}
+.page{max-width:1020px;margin:auto;padding:24px 18px 34px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 6px 16px;font-size:10px;letter-spacing:.16em;font-weight:650}.topline .hand{font:14px var(--hand);letter-spacing:0;color:var(--muted)}
+.notebook-spread{position:relative;padding:30px 24px 26px;background:white}.book-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.book-outline path{fill:none;stroke:#353530;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.notebook-grid{position:relative;display:grid;gap:27px;grid-template-columns:minmax(0,1fr)}.left-page{min-width:0;display:flex;flex-direction:column;align-items:center}.right-page{min-width:0;display:flex;flex-direction:column;gap:26px}.spine{display:none}
+.gallery-heading{align-self:flex-start;display:flex;align-items:center;gap:7px;font:15px var(--hand);color:#5d5c55;margin:0 0 10px 4px}.gallery-heading svg{width:27px;height:23px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.photo-wall{width:100%;max-width:370px;display:grid;grid-template-columns:1.13fr .87fr;gap:6px 10px;align-items:center;padding:12px 7px 14px;position:relative}.polaroid{position:relative;margin:0;background:#fff;border:1px solid #deded9;padding:7px 7px 0;box-shadow:1px 4px 10px #00000016;transform:rotate(5deg);min-width:0;transition:transform .18s}.polaroid:first-child{grid-row:span 2;transform:rotate(-7deg);z-index:2;padding:9px 9px 0}.polaroid:nth-child(3){transform:rotate(-3deg);margin-top:2px}.polaroid:nth-child(n+4){transform:rotate(3deg)}.polaroid:has(button):hover{z-index:3;transform:rotate(0deg)}.tape{position:absolute;top:-8px;left:50%;width:45%;height:16px;transform:translateX(-50%) rotate(-5deg);background:rgba(224,220,209,.65);clip-path:polygon(1% 0,98% 5%,96% 32%,100% 49%,97% 72%,100% 100%,2% 96%,4% 70%,0 50%,3% 30%);z-index:2;pointer-events:none}.photo-button{padding:0;border:0;background:transparent;display:block;width:100%;cursor:zoom-in}.pet-photo,.empty-photo{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;background:#fafaf9}.polaroid:first-child .pet-photo,.polaroid:first-child .empty-photo{aspect-ratio:4/5}.empty-photo{display:grid;place-content:center;text-align:center;color:#95948c;font-size:10px;gap:5px;border:1px dashed #d5d4ce}.empty-photo svg{width:22px;height:22px;margin:auto;stroke:currentColor;fill:none;stroke-width:1.2}.photo-caption{min-height:30px;display:grid;place-items:center;padding:6px 2px 8px;text-align:center;font:13px var(--hand);line-height:1.2;color:#45443e}.polaroid:first-child .photo-caption{min-height:40px;font-size:19px}.photo-wall .extra{grid-row:auto}.intro{text-align:center;max-width:330px;margin:10px 0 0}h1{margin:0 0 4px;font-size:clamp(28px,5.5vw,38px);font-weight:720;letter-spacing:-.06em;line-height:1.15}.subtitle{margin:7px 0 12px;font-size:13px;color:#60605a}.home-area{display:inline-flex;gap:7px;align-items:center;font:16px var(--hand);text-decoration:none;padding:8px 0 6px;position:relative}.home-area:after{content:"";position:absolute;bottom:0;left:24px;right:15px;height:5px;background:var(--rule) center/100% 100% no-repeat}.home-area:hover{color:#67675d}.home-area svg{width:19px;height:23px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}.home-area .arrow{font:16px var(--sans);margin-left:1px}.map-caption{display:block;color:#77766f;font-size:10px;margin-top:3px;letter-spacing:.03em}
+.section-title{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:22px;letter-spacing:-.045em;font-weight:650}.section-title svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.contact-hint{font-size:12px;color:#66665f;margin:0 0 13px}.contacts{display:grid;gap:0}.contact{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:13px 2px 15px}.contact:after,.accordion-item:after,.record:after{content:"";position:absolute;bottom:0;left:0;right:0;height:6px;background:var(--rule) center/100% 100% no-repeat;pointer-events:none}.contact:last-child:after,.record:last-child:after{display:none}.contact-role{font-size:10px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);font-weight:650}.contact-name{font-size:16px;font-weight:650;margin-top:2px}.contact-number{font-size:13px;color:#5b5b55;text-underline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.action{display:inline-flex;min-height:38px;align-items:center;justify-content:center;padding:5px 10px;border:1px solid #393933;border-radius:4px 10px 5px 9px / 9px 5px 10px 4px;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;background:#fff}.action.call{background:#292925;color:#fff}.action.disabled{opacity:.36;pointer-events:none}.action.disabled.call{background:#fff;color:var(--ink)}
+.accordion{position:relative;padding-top:7px}.accordion:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--rule) center/100% 100% no-repeat}.accordion-item{position:relative}.accordion-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:53px;padding:12px 2px;border:0;background:transparent;text-align:left;font-size:15px;font-weight:600;cursor:pointer}.trigger-left{display:flex;gap:9px;align-items:center}.trigger-left svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;flex:none}.plus{font:24px var(--hand);line-height:1;display:grid;place-items:center;width:26px;height:26px;transition:transform .2s}.accordion-trigger[aria-expanded=true] .plus{transform:rotate(45deg)}.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s}.panel.open{grid-template-rows:1fr}.panel-inner{overflow:hidden;min-height:0}.panel-inner>div{padding:0 5px 12px}.record{position:relative;padding:9px 0}.label{color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase}.value{font-size:13px;font-weight:550;overflow-wrap:anywhere;white-space:pre-wrap}.record-phone{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}.small-note{color:var(--muted);font-size:11px;text-align:center;margin:18px 3px 0}.footer{text-align:center;font:16px var(--hand);margin-top:20px;color:#55554e}
+.photo-dialog{border:0;padding:12px;background:#fff;width:min(92vw,680px);max-height:90vh;overflow:auto;box-shadow:0 12px 48px #0004}.photo-dialog::backdrop{background:#0009}.photo-dialog img{display:block;max-height:75vh;width:100%;object-fit:contain}.photo-dialog button{display:block;margin:0 0 8px auto;background:white;border:1px solid #333;padding:6px 12px;cursor:pointer}.photo-dialog p{font:18px var(--hand);text-align:center;margin:10px}
+@media(min-width:760px){.page{padding:42px 26px}.notebook-spread{padding:35px 30px}.notebook-grid{grid-template-columns:minmax(0,1fr) 38px minmax(0,1.15fr);gap:19px;align-items:start}.left-page{padding:8px 4px}.spine{position:relative;display:flex;flex-direction:column;justify-content:space-around;align-items:center;height:100%;min-height:500px}.spine:before{content:"";position:absolute;inset:4px 18px;background:#66645d;transform:rotate(.25deg);width:1px}.ring{width:51px;height:24px;z-index:1;display:block;background:#fff;position:relative}.ring svg{width:100%;height:100%;fill:#fff;stroke:#33332e;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.right-page{padding:12px 4px}.photo-wall{margin-top:14px}.intro{margin-top:18px}}
+@media(max-width:480px){.page{padding:17px 10px 25px}.topline{font-size:9px;margin-bottom:11px}.topline .hand{font-size:12px}.notebook-spread{padding:20px 15px}.notebook-grid{gap:24px}.photo-wall{max-width:305px;padding-top:8px}.gallery-heading{margin-bottom:3px}.intro{margin-top:3px}.section-title{font-size:21px}.contact{gap:8px}.actions{gap:5px}.action{padding:5px 9px;min-height:38px}.right-page{gap:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <span>ORIE'S DIGITAL PET ID</span>
+      <span class="hand">a little book about me ♡</span>
+    </div>
+
+    <section class="notebook-spread">
+      <svg class="book-outline" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true"><path d="M15 2 Q125 4 250 2 T486 3 Q498 3 498 17 L497 584 Q497 597 483 597 Q355 595 251 598 Q127 595 14 598 Q2 597 3 581 L2 18 Q2 3 15 2 Z"/><path d="M8 24 Q7 180 9 325 T8 575 Q8 591 21 592" opacity=".24"/></svg>
+      <div class="notebook-grid">
+        <section class="left-page" aria-label="Orie's introduction">
+          <div class="gallery-heading"><svg viewBox="0 0 30 25" aria-hidden="true"><path d="M3 11 Q12 2 18 5 M14 2 L20 5 16 11 M23 15 L25 12 M26 18 L29 18"/></svg> a few of my favourite moments</div><div class="photo-wall" id="photo-wall" aria-label="Orie's Polaroid photo collection"></div>
+          <div class="intro">
+            <h1 id="greeting">Hello, I'm Orie.</h1>
+            <p class="subtitle" id="subtitle">If you've found me, please help me get home!</p>
+            <a class="home-area" id="home-area" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="Open Orie’s home in Google Maps"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 22 C8 17 2 13 2.5 8.5 C2.8 0 17.4 0 17.6 8.4 C18 13 13 18 10 22Z M7 8.5 C7 4.7 13 4.9 13 8.5 C13 12 7 12 7 8.5Z"/></svg><span id="home-area-text"></span><span class="arrow" aria-hidden="true">↗</span></a><span class="map-caption" id="map-caption" hidden>open in Google Maps</span>
+          </div>
+        </section>
+
+        <div class="spine" aria-hidden="true"><i class="ring"><svg viewBox="0 0 54 26"><path d="M4 13 C3 4 15 2 27 2 C42 1 51 5 51 13 C51 21 42 24 27 24 C12 24 3 21 4 13Z M6 13 C9 18 18 20 29 20"/></svg></i><i class="ring"><svg viewBox="0 0 54 26"><path d="M4 13 C3 4 15 2 27 2 C42 1 51 5 51 13 C51 21 42 24 27 24 C12 24 3 21 4 13Z M6 13 C9 18 18 20 29 20"/></svg></i><i class="ring"><svg viewBox="0 0 54 26"><path d="M4 13 C3 4 15 2 27 2 C42 1 51 5 51 13 C51 21 42 24 27 24 C12 24 3 21 4 13Z M6 13 C9 18 18 20 29 20"/></svg></i></div>
+
+        <section class="right-page" aria-label="Contacts and information">
+          <div>
+            <h2 class="section-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C9 18 2 13 2 7 C2 1 10 1 12 6 C15 0 22 3 22 8 C22 13 16 18 12 21Z"/></svg>Emergency Contacts</h2><p class="contact-hint">Found me? Please call one of my humans.</p>
+            <div class="contacts" id="contacts"></div>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="about-panel">
+                <span class="trigger-left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 Q5 14 12 14 Q19 14 19 21 M12 3 C5 3 5 12 12 12 C19 12 19 3 12 3Z"/></svg>About Me</span><span class="plus">+</span>
+              </button>
+              <div class="panel" id="about-panel"><div class="panel-inner"><div id="about-content"></div></div></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="medical-panel">
+                <span class="trigger-left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C8 17 2 12 2 7 C2 2 9 1 12 6 C15 1 22 2 22 7 C22 12 16 18 12 21Z M5 11 L9 11 11 8 14 14 16 11 19 11"/></svg>Medical Information</span><span class="plus">+</span>
+              </button>
+              <div class="panel" id="medical-panel"><div class="panel-inner"><div id="medical-content"></div></div></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="chip-panel">
+                <span class="trigger-left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 6 18 18 6 18Z M9 9 L15 9 15 15 9 15Z M9 2 L9 6 M15 2 L15 6 M9 18 L9 22 M15 18 L15 22 M2 9 L6 9 M2 15 L6 15 M18 9 L22 9 M18 15 L22 15"/></svg>Microchip Information</span><span class="plus">+</span>
+              </button>
+              <div class="panel" id="chip-panel"><div class="panel-inner"><div id="chip-content"></div></div></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="registration-panel">
+                <span class="trigger-left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L19 3 21 6 21 21 3 21 3 6Z M7 3 L7 8 17 8 17 3 M7 13 L17 13 M7 17 L14 17"/></svg>Council Registration</span><span class="plus">+</span>
+              </button>
+              <div class="panel" id="registration-panel"><div class="panel-inner"><div id="registration-content"></div></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">Thank you for keeping Orie safe ♥</footer>
+  </main>
+
+  <dialog class="photo-dialog" id="photo-dialog"><button id="close-photo" type="button">Close ×</button><img id="large-photo" alt=""><p id="large-caption"></p></dialog>
+  <script>
+    /* ==========================================================
+       EDIT ORIE'S INFORMATION HERE.
+       You normally only need to change this PET_DATA object.
+       ========================================================== */
+    const PET_DATA = {
+      name: "Orie",
+      greeting: "Hello, I'm Orie.",
+      subtitle: "If you've found me, please help me get home!",
+      // Add more photos to assets/ and add another item here.
+      photos: [
+        { src: "./assets/orie.webp", caption: "Orie ♡", alt: "Orie looking up on the grass" },
+        { src: "./assets/orie-autumn.webp", caption: "Autumn days", alt: "Orie relaxing among autumn leaves" },
+        { src: "./assets/orie-flowers.webp", caption: "Flower stop", alt: "Orie sitting beside colourful flowers" }
+      ],
+      homeArea: "Orie's Home",
+      homeMapUrl: "https://maps.app.goo.gl/1jytWfGcDV9NTUSH6",
+
+      emergencyContacts: [
+        {
+          role: "Primary Contact · Owner",
+          name: "Zhixu Qi (Tina)",
+          phoneDisplay: "0488 858 887",
+          phoneTel: "+61488858887",
+          sms: "",
+          primary: true
+        },
+        {
+          role: "Secondary Contact",
+          name: "Zina",
+          phoneDisplay: "0432 647 734",
+          phoneTel: "+61432647734",
+          sms: "",
+          primary: false
+        },
+        {
+          role: "Additional Contact",
+          name: "Yan Song",
+          phoneDisplay: "0432 888 205",
+          phoneTel: "+61432888205",
+          sms: "",
+          primary: false
+        },
+        {
+          role: "Backup Contact",
+          name: "Solar",
+          phoneDisplay: "0478 691 434",
+          phoneTel: "+61478691434",
+          sms: "",
+          primary: false
+        }
+      ],
+
+      about: [
+        ["Breed", "Australian Shepherd"],
+        ["Species", "Canine"],
+        ["Sex", "Male"],
+        ["Colour", "Blue Merle"],
+        ["Date of Birth", "27/03/2025"],
+        ["Weight", "23 kg"],
+        ["Municipality", "City of Boroondara"]
+      ],
+
+      medical: [
+        ["Allergies", "No known allergies"],
+        ["Medication", "Not currently taking any medication"],
+        ["Emergency Instructions", "If Orie needs urgent help, please take him to the nearest veterinary clinic, emergency animal hospital, or any safe place where he can receive assistance. Please do not delay getting him help if you cannot reach his contacts."]
+      ],
+
+      microchip: [
+        ["Microchip Number", "956000016599274"],
+        ["Implant Date", "08/05/2025"]
+      ],
+
+      registration: [
+        ["Municipality", "City of Boroondara"],
+        ["Certificate No.", "7019014"],
+        ["Issue Date", "16/07/2025"],
+      ]
+    };
+
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+
+    const normalisePhone = value => String(value || "").replace(/[^\d+]/g, "");
+
+    function renderContacts() {
+      const container = document.getElementById("contacts");
+      container.innerHTML = PET_DATA.emergencyContacts.map((contact, index) => {
+        const tel = normalisePhone(contact.phoneTel);
+        const sms = normalisePhone(contact.sms || contact.phoneTel);
+        const link = (label, href, primary = false) => href
+          ? `<a class="action ${primary ? "call" : ""}" href="${escapeHTML(href)}">${label}</a>`
+          : `<span class="action disabled">${label}</span>`;
+        return `
+          <article class="contact">
+            <div>
+              <div class="contact-role">${escapeHTML(contact.role || `Contact ${index + 1}`)}</div>
+              <div class="contact-name">${escapeHTML(contact.name)}</div>
+              ${tel ? `<a class="contact-number" href="tel:${escapeHTML(tel)}">${escapeHTML(contact.phoneDisplay)}</a>` : `<div class="contact-number">${escapeHTML(contact.phoneDisplay)}</div>`}
+            </div>
+            <div class="actions">
+              ${link("☎ Call", tel ? `tel:${tel}` : "", contact.primary)}
+              ${link("SMS", sms ? `sms:${sms}` : "")}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function renderRows(targetId, rows) {
+      document.getElementById(targetId).innerHTML = rows.map(([label, value]) => {
+        const isPhone = /phone/i.test(label);
+        const tel = isPhone ? normalisePhone(value) : "";
+        const displayValue = isPhone && tel
+          ? `<a class="record-phone" href="tel:${escapeHTML(tel)}">${escapeHTML(value)}</a>`
+          : escapeHTML(value);
+        return `
+          <div class="record">
+            <div class="label">${escapeHTML(label)}</div>
+            <div class="value">${displayValue}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderPhotos() {
+      const wall = document.getElementById("photo-wall");
+      wall.replaceChildren();
+      PET_DATA.photos.forEach((item,index) => {
+        const fig = document.createElement("figure"); fig.className = "polaroid";
+        fig.innerHTML = `<span class="tape" aria-hidden="true"></span>`;
+        const empty = () => {
+          const box = document.createElement("div"); box.className = "empty-photo";
+          box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 L21 5 21 20 3 20 Z M5 17 L10 11 13 15 16 12 20 17 M16 7.5 a1.4 1.4 0 1 0 .1 0"/></svg><span>Photo to add</span>`;
+          return box;
+        };
+        if(item.src){
+          const btn = document.createElement("button"); btn.className="photo-button";btn.type="button";btn.setAttribute("aria-label","Enlarge "+(item.alt||"Orie photo"));
+          const img = document.createElement("img"); img.className="pet-photo";img.alt=item.alt||"Orie";img.src=item.src;img.addEventListener("error",()=>btn.replaceWith(empty()));btn.append(img);fig.append(btn);
+          btn.addEventListener("click",()=>{const d=document.getElementById("photo-dialog");const big=document.getElementById("large-photo");big.src=item.src;big.alt=img.alt;document.getElementById("large-caption").textContent=item.caption||"";d.showModal();});
+        }else{fig.append(empty());}
+        const cap=document.createElement("figcaption");cap.className="photo-caption";cap.textContent=item.caption||"Orie";fig.append(cap);wall.append(fig);
+      });
+    }
+    document.getElementById("close-photo").addEventListener("click",()=>document.getElementById("photo-dialog").close());
+    document.getElementById("photo-dialog").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
+    function renderPage() {
+      document.title = `${PET_DATA.name} — Pet ID Notebook`;
+      document.getElementById("greeting").textContent = PET_DATA.greeting;
+      document.getElementById("subtitle").textContent = PET_DATA.subtitle;
+      const home = document.getElementById("home-area");
+      if (PET_DATA.homeArea && PET_DATA.homeMapUrl) {
+        document.getElementById("home-area-text").textContent = PET_DATA.homeArea;
+        home.href = PET_DATA.homeMapUrl;
+        home.hidden = false;
+        document.getElementById("map-caption").hidden = false;
+      }
+
+      renderPhotos();
+
+      renderContacts();
+      renderRows("about-content", PET_DATA.about);
+      renderRows("medical-content", PET_DATA.medical);
+      renderRows("chip-content", PET_DATA.microchip);
+      renderRows("registration-content", PET_DATA.registration);
+    }
+
+    document.querySelectorAll(".accordion-trigger").forEach(button => {
+      button.addEventListener("click", () => {
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
+        button.setAttribute("aria-expanded", String(!isOpen));
+        panel.classList.toggle("open", !isOpen);
+      });
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>
